@@ -6,6 +6,7 @@ https://drive.google.com/drive/folders/11lMYwQS2yYCp8UC1wLNmhNn5gQKNjSvD?usp=dri
 TECHNICAL REPORT
 
 <img width="623" height="1080" alt="Dashboard Secondary" src="https://github.com/user-attachments/assets/6a76d0f9-288c-4021-8023-11bf35c62d0b" />
+
 Secondary Dashboard
 
 <img width="1405" height="792" alt="Primary Dashboard" src="https://github.com/user-attachments/assets/dfa4374c-7e11-4c6d-b19b-aea1ff18b70c" />
