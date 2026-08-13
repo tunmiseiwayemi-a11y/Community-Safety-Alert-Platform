@@ -24,18 +24,24 @@ The analytics phase of the project is complete: data collection, cleaning, explo
 Team-based capstone data analytics project, undertaken as part of a multidisciplinary university capstone alliance combining data analytics, product design, and software engineering tracks.
 1.5 My Role
 I served as Team Lead of the nineteen-member Data Analytics Team for SafeReach, with responsibility for coordinating the team's four work stages, participating directly in the in-analysis and post-analysis stage as a member of Team C, and compiling and authoring the final technical report from the outputs of all four sub-teams. A full breakdown of my individual contribution, distinguished from the contributions of other team members, is provided in Section 13.
-2. Introduction
+
+2 Introduction
 Many communities rely on social media, messaging groups, and word of mouth to share emergency information. These methods are unreliable, often delayed, and difficult to verify. Residents may receive critical information too late, increasing the risk of harm to lives and property. There is no centralized, trusted platform for communities to report, verify, and receive real-time emergency alerts.
 The goal of this project is to design, build, and deploy a fully functional web-based Community Safety Alert Platform that allows residents to report incidents, enables administrators to verify information, and delivers real-time location-based notifications to affected users, reducing misinformation and improving community emergency response.
+
 3. Stories of the Datasets
 3.1 Primary Data: Community Response Data
 The dataset is a primary dataset collected from citizens of Nigeria within the country. It tells a story of how Nigerian citizens experience emergencies and interact with emergency communication systems. It explores the types of disasters people encounter and the channels through which they receive emergency information.
 3.2 Secondary Data: Public EM-DAT Dataset
 The dataset used is a chronicle of human struggle against nature and technology. Each entry is a snapshot of a moment when lives were disrupted, communities shaken, and resilience tested. From earthquakes in Afghanistan to floods in Kenya, cholera outbreaks in Angola, and industrial accidents in China, the dataset captures the global pulse of catastrophe.
+
+
 4. Data Source
 The datasets used for this project were obtained from reputable public platforms recognized for providing reliable and up-to-date information relevant to the analysis. These sources ensure credibility and consistency in the data used.
 Community Response Data: This is the primary dataset, which was obtained from Survey.
 Public EM-DAT: This is the secondary dataset, which was obtained from EM-DAT, CRED / UC Louvain, Brussels, Belgium.
+
+
 5. Data Structure
 The EM-DAT dataset provides comprehensive records of natural and technological disasters worldwide. The dataset includes various attributes spanning:
 Disaster Classification: Group, Subgroup, Type, and Subtype categories.
@@ -44,6 +50,7 @@ Geographic Information: Country, region, location coordinates.
 Impact Metrics: Death tolls, injuries, affected populations, and homeless counts.
 Financial Data: Various damage and reconstruction cost estimates.
 Administrative Information: Unique disaster IDs, entry dates, and update records.
+
 6. Data Cleaning and Preprocessing
 6.1 Primary Data: Community Response Dataset
 1. Column-Level Changes
@@ -87,13 +94,13 @@ Mostly used device
 
 
 2. Cleaning Operations Performed
-3. 
 2.1 Timestamp split
 The single Timestamp column (e.g. "2026/07/07 7:58:42 PM GMT+1") was parsed into a Date column (proper date type) and a Time column (24-hour HH:MM:SS text). The "GMT+1" timezone suffix was dropped rather than normalized, all times are left as originally logged, in local time.
 2.2 Username / Email split
 Every value in the raw Username column was actually a full email address. Cleaning split this into two fields: Username, the portion before the "@", and Email, the full address. Capitalization was preserved as entered (e.g. "Adejumoayomitoyi" was not lower-cased).
 2.3 Invalid "Age range" entries removed
 The raw Age range field contained 10 rows where a respondent's full name had been typed into the age field instead of an age (e.g. "Victor Ogu", "Ndukeabasi Ekanem", "Blessing Anyanwu. 24 years"), plus 2 rows with vague, non-standard entries ("Above 60", ">30"). All 12 were cleared to blank in the cleaned sheet, raising missing values for this field from 0 to 12. The remaining values were left exactly as entered, a mix of single ages ("20"), ranges ("18-24"), and inconsistent formats ("20's", "30 to 45", "45/50") was not further standardized.
+
 2.4 Gender imputed
 The one row with a blank Gender was filled in as "Male", bringing the Gender field to zero missing values (Male count rose from 38 to 39). No documented source data justifies this specific value, treating it as an assumption rather than a reported fact.
 2.5 Information reliability re-coded to a category
@@ -101,6 +108,7 @@ The raw 1 to 10 reliability rating ("How reliable was that information?") was co
 Scores 1 to 5, and the 3 blank ratings, were coded "Not Reliable".
 Scores 6 to 10 were coded "Reliable".
 This removes the granularity of the original 10-point scale and treats missing ratings the same as low ratings, both worth flagging to anyone doing further analysis on trust/reliability.
+
 2.6 Emergency type reduced to a single value
 The raw question allowed multiple selections, so many responses contained semicolon-separated lists (e.g. "Accident; Thief; Medical Emergency; Fire"). The cleaned Emergency type field keeps only the first listed value ("Accident" in that example) and discards the rest, affecting 23 of 65 rows. One free-text response ("A war between my community and the neighbouring community") was manually re-coded to "War". This is a lossy transformation: co-occurring emergency types are no longer recoverable from the cleaned sheet alone.
 Raw value (example)
@@ -116,10 +124,13 @@ Thief
 
 2.7 Free-text encoding artifact
 One response in the suggestions field had a corrupted/mis-encoded apostrophe from the source export: "ItÃ¢â‚¬â„¢ll be helpful if we have a notification". Cleaning stripped the corrupted bytes, but the fix was incomplete, the result reads "ll be helpful if we have a notification", losing the leading "It" rather than restoring it to "It'll". Worth a manual correction pass.
+
 2.8 Fields left unchanged
 Occupation, City, Witnessed Emergency, Safety alert usage, Preferred safety features, Verification Importance, Emergency alert access, Mostly used device, and "Have you ever received emergency information too late?" were carried over as-is, aside from the column rename/trim in Section 2. City in particular still contains inconsistent free text ("Lagos" vs "Ajah, Lagos" vs "Ikorodu, Lagos") that has not been standardized into a controlled list.
+
 2.9 No rows removed or deduplicated
 Row count is identical (65) between the raw and cleaned sheets. One email address, Adejumoayomitoyi@gmail.com, appears twice with different timestamps (2026/07/09 and 2026/07/10), both were kept as separate, legitimate responses rather than treated as a duplicate.
+
 6.2 Secondary Data: Public EM-DAT Dataset
 Data cleaning was carried out using Microsoft Excel to ensure the dataset was accurate, consistent, and suitable for analysis. The following steps were undertaken:
 1. Dataset Overview and Initial Assessment
@@ -232,6 +243,7 @@ Flag records with incomplete or missing dates for further review rather than ass
 Exclude unresolved records from duration-based analyses and visualizations until the date discrepancies have been addressed. This will prevent misleading statistics and analytical results.
 Implement data validation rules during future data collection and cleaning exercises to minimize invalid or missing date entries. Such rules may include mandatory date fields, standardized date formats, and automated validation checks to ensure that the End Date is not earlier than the Start Date.
 By implementing these recommendations, the remaining data quality issues can be effectively resolved, thereby enhancing the reliability of the dataset and ensuring that subsequent analyses and reporting are based on accurate and complete information. These preprocessing steps were essential to enhance data quality and reliability, ensuring that subsequent analysis and insights derived from the data are both accurate and meaningful.
+
 7. Project Splitting and Preprocessing
 7.1 Primary Data (First Dataset)
 Category One: Independent Variables
@@ -276,6 +288,8 @@ Industry Type:
 Disaster Management and Humanitarian Response industry
 Stakeholders
 Both datasets were analyzed with an explicit stakeholder framework distinguishing primary stakeholders (citizens, telecommunications providers, and Nigeria's National and State Emergency Management Agencies for the primary dataset; community residents, emergency coordinators, government agencies, and security organizations for the secondary dataset), secondary stakeholders (researchers, relevant federal ministries, and NGOs), and tertiary stakeholders (the capstone project team and prospective sponsors or investors).
+
+
 8. Pre-Analysis
 8.1 Primary Data Pre-Analysis 
 Potential Questions and Insights
@@ -339,6 +353,8 @@ Most Vulnerable Populations
 Identify disasters affecting the largest number of people.
 Highlight regions requiring greater humanitarian support.
 Business Value: Supports efficient allocation of emergency aid and relief resources.
+
+
 9. In-Analysis
     
 9.1 Primary Data: Community Response Dataset
@@ -413,6 +429,7 @@ Meteorological disasters also contributed significantly to both deaths and affec
 Biological disasters recorded 125,618 deaths and affected 15.9 million people, causing a significant increase in the healthcare sector.
 Extra-terrestrial disasters recorded no deaths and had the lowest overall impact of 301,491 affected population.
 Miscellaneous recorded 31,770 deaths and affected less than 1 million people. It recorded the least global disaster impact.
+
 10. Top 5 Countries by Total Affected
 
 China has the highest number of affected people with 1.77 billion. India records the second highest with 1146929499 while the United States of America records the lowest disaster impact of 10.9k.
@@ -421,6 +438,7 @@ Philippines, Bangladesh, and the United States of America completed the top five
 11. Yearly Death Trend
 
 Disaster-related deaths fluctuated significantly across the years, indicating variations in the severity and impact of disaster events. Deaths increased from 27,990 in 2000 to 33,997 in 2002, before rising sharply to 123,856 in 2003. 2004 recorded 255,034 deaths, one of the highest annual death tolls in the dataset, followed by a decline to 105,158 in 2005. Deaths decreased further in 2006 (39,737) and 2007 (30,069) before rising sharply again to 248,923 in 2008. 2009 recorded 22,924 deaths, but this was followed by the highest annual death toll of 336,900 in 2010. From 2011 to 2021, annual deaths remained relatively lower, ranging from 16,553 to 40,774, with moderate year-to-year fluctuations. Deaths increased again in 2022 (84,368) and 2023 (143,196) before declining to 88,271 in 2024. 2025 recorded 22,551 deaths, while 2026 recorded 3,537 deaths, the lowest in the dataset. The trend overall shows that disaster-related deaths were marked by periodic spikes, particularly in 2004, 2008, 2010, 2023, and 2024, rather than a steady increase or decrease over time.
+
 12. Total Damage in Dollars ($) Trend
 
 The total damage in dollars from 2000 to 2010 recorded $469 million to $152 million, respectively.
@@ -510,9 +528,9 @@ The recurring peaks in economic damages highlight the importance of establishing
 Although the annual number of disasters remains relatively stable over much of the study period, the severity of their impacts varies considerably. Disaster risk reduction efforts should therefore prioritize minimizing fatalities, economic losses, and population disruption rather than focusing solely on reducing event counts.
 Because natural disasters increasingly have cross-border humanitarian and economic consequences, countries should strengthen international cooperation in disaster monitoring, forecasting, research, and coordinated emergency response to improve global resilience.
 
-13. Limitations
+12. Limitations
     
-13.1 Data-Related Limitations
+12.1 Data-Related Limitations
 Primary Dataset (Community Response Data)
 Small Sample Size: The survey captured responses from only 65 participants, which is insufficient to represent the diverse demographic, geographic, and socio-economic characteristics of Nigeria's estimated 200+ million population. Statistical generalizations from this dataset may not accurately reflect community safety experiences nationwide.
 Geographic Concentration Bias: Lagos accounted for 27.7% of all respondents (18 out of 65), creating an urban-centric bias. Communities in rural areas, northern states, and conflict-prone regions such as Borno, Zamfara, and Kaduna are significantly underrepresented, limiting the platform's applicability across Nigeria's diverse emergency landscapes.
@@ -529,7 +547,8 @@ Aggregated Data Limitations: The dataset operates at the country level, without 
 Reporting Inconsistencies: Disaster reporting standards vary significantly across countries and time periods. Developed nations generally maintain more comprehensive reporting than developing nations, potentially underrepresenting disaster impacts in Africa, Southeast Asia, and Latin America.
 Data Censoring for 2026: The dataset contains only 161 events for 2026, representing incomplete annual data. This censoring affects year-over-year trend comparisons and may produce misleading conclusions about declining disaster frequency.
 Reliance on International Reporting: The dataset depends on international disaster declarations and reporting, meaning localized, unreported, or small-scale emergencies that communities actually experience may be absent from the analysis.
-13.2 Methodological Limitations
+
+12.2 Methodological Limitations
 Single-Country Primary Data Focus: The community response dataset exclusively sampled Nigerian citizens, limiting the platform's applicability to Nigerian emergency contexts. Emergency types, communication preferences, and trust patterns may differ substantially in other countries.
 Cross-Sectional Design: Both datasets are cross-sectional snapshots rather than longitudinal studies. They cannot capture changes in emergency experiences over time, seasonal variations, or the evolving nature of disaster risks.
 Data Cleaning Subjectivity: 
@@ -541,7 +560,8 @@ Handling of malformed free-text responses
 Duration Calculation Constraints: Event duration could not be reliably calculated for records with missing or invalid dates, representing a gap in temporal analysis capabilities.
 No Formal Hypothesis Testing: The analysis primarily employed descriptive statistics and visualizations without inferential statistical testing. Statistical significance, confidence intervals, and correlation strengths were not formally assessed.
 Sampling Methodology Unknown: The survey collection methodology, including sampling strategy, recruitment channels, and inclusion/exclusion criteria, lacks detailed documentation, limiting the ability to assess selection bias and sample representativeness.
-13.3 Technical and System Limitations
+
+12.3 Technical and System Limitations
 No Actual Platform Deployment: This report presents findings and recommendations but has not deployed or tested a live Community Safety Alert Platform. The feasibility, user adoption, technical performance, and real-world effectiveness remain unvalidated.
 Platform Scalability Assumptions: While dashboard visualizations were developed for desktop viewing, the actual platform's ability to scale to millions of concurrent users, maintain sub-second notification delivery, and function across varying network conditions (2G/3G/4G) across Nigeria remains unproven.
 Location-Based Alert Accuracy: The recommendation for location-based alerts assumes GPS accuracy and continuous location availability. In reality, GPS drift, indoor signal loss, battery constraints, and user privacy settings may degrade location-based notification effectiveness.
@@ -556,33 +576,37 @@ Global Disaster Biases: EM-DAT analysis emphasizes large-scale natural disasters
 Economic Development Correlation: Disaster reporting completeness correlates with national income levels. High-income countries report more granular data, while lower-income countries show greater data gaps, potentially creating biased comparisons.
 Temporal Scope: EM-DAT coverage from 2000-2026 may not reflect future disaster patterns, particularly given climate change accelerating flood, storm, and extreme temperature events.
 
-14. My Contribution
+13. My Contribution
 SafeReach was built by a twenty-person Data Analytics Team organized into four sequential sub-teams: Team A (data cleaning and documentation), Team B (pre-analysis and dashboard development), Team C (in-analysis and post-analysis), and Team D (recommendations and technical report drafting), following shared data-gathering and review stages involving the whole team.
 I held two distinct roles on this project.
-14.1 Team Lead, Data Analytics Team
+
+13.1 Team Lead, Data Analytics Team
 As Team Lead, I coordinated the nineteen-member Data Analytics Team across its full timeline, from data gathering through to final delivery, and was responsible for compiling the final technical report from the outputs produced by Teams A through D during the designated compilation stage. This compilation role involved organizing, integrating, and preparing the combined outputs of all four sub-teams into a single coherent report.
-14.2 Member, Team C: In-Analysis and Post-Analysis
+
+13.2 Member, Team C: In-Analysis and Post-Analysis
 I was also a named member of the five-person Team C, responsible for the in-analysis and post-analysis stage of the project, covering the exploratory and in-depth analysis of both the primary and secondary datasets and the translation of that analysis into insights. Team C's stage ran from July 19 to July 20.
-14.3 What Was Not My Individual Work
+
+13.3 What Was Not My Individual Work
 Data collection and review (all team members), data cleaning (Team A), pre-analysis question framing and dashboard construction (Team B), and recommendations and report drafting (Team D) were the responsibility of other named teammates, listed in the project's team roster. This report presents their work as part of the overall project context so that a reader understands the full SafeReach analytics effort, without attributing their individual contributions to me.
 
-15. Conclusion
+
+14. Conclusion
     
-15.1 Summary of Findings
+14.1 Summary of Findings
 This technical report analyzed two datasets to inform the development of a location-based Community Safety Alert Platform for Nigeria. The primary survey of 65 Nigerian citizens revealed that friends and neighbours (63.1%) remain the dominant source of emergency information, while 83% of respondents expressed willingness to use a verified safety alert platform. Road accidents and flooding emerged as the most frequently experienced emergencies, with Lagos showing the highest concentration of safety concerns.
 The EM-DAT global disaster analysis confirmed that floods (4,273 events) and storms (2,877 events) are the most frequent disasters worldwide, with Asia bearing 52.1% of global disaster deaths. For Nigeria specifically, transport accidents, floods, and epidemics pose the greatest threats to life and property.
 
-15.2 Key Implications
+14.2 Key Implications
 The findings validate strong community demand for a trusted, location-based emergency alert system. The current reliance on informal communication networks creates vulnerability to misinformation and delayed emergency response. A platform that integrates community reporting with official verification, delivers location-specific alerts, and supports multiple emergency types would address this critical gap.
 
-15.3 Recommendations
+14.3 Recommendations
 Develop a location-based multi-hazard alert platform prioritizing accidents, floods, and medical emergencies.
 Integrate official emergency agencies to ensure verified, timely information dissemination.
 Pilot deployment in Lagos before expanding nationwide.
 Incorporate privacy controls to address location-sharing concerns.
 Strengthen flood and road safety infrastructure as complementary measures.
 
-15.4 Conclusion
+14.4 Conclusion
 This study establishes a strong evidence base for deploying a Community Safety Alert Platform in Nigeria. Communities are ready, the need is urgent, and the technology is available. The platform has the potential to reduce misinformation, accelerate emergency response, and ultimately save lives. The next step is transitioning from research to implementation, developing a prototype, piloting in Lagos, and scaling for national impact.
 
 References: https://doc.emdat.be/
